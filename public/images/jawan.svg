@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#991b1b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="rgba(0,0,0,0.05)"/>
+      <stop offset="100%" stop-color="rgba(0,0,0,0.82)"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="270" fill="url(#bg)"/>
+  <!-- Filmstrip border accents -->
+  <rect x="0" y="0" width="480" height="14" fill="rgba(0,0,0,0.45)"/>
+  <rect x="0" y="256" width="480" height="14" fill="rgba(0,0,0,0.45)"/>
+  <!-- Movie-specific thematic illustration -->
+  <g opacity="0.92"><circle cx="370" cy="110" r="68" fill="#dc2626" opacity="0.35"/><path d="M335 160 L370 65 L405 160 Z" fill="#111827"/><rect x="346" y="88" width="48" height="14" rx="4" fill="#f8fafc" transform="rotate(-12 370 95)"/><circle cx="360" cy="96" r="4" fill="#111"/></g>
+  <rect width="480" height="270" fill="url(#fade)"/>
+  <rect x="20" y="24" width="132" height="24" rx="12" fill="#f5c518"/>
+  <text x="86" y="40" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#111" text-anchor="middle">BOLLYWOOD HIT</text>
+  <text x="24" y="182" font-family="Georgia, serif" font-size="34" font-weight="bold" fill="#ffffff">JAWAN</text>
+  <text x="24" y="210" font-family="Arial, sans-serif" font-size="14" fill="#e5e7eb">Shah Rukh Khan • Nayanthara</text>
+  <text x="24" y="238" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#f5c518">Action / Thriller  •  2023</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="270" viewBox="0 0 480 270">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c2410c"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="rgba(0,0,0,0.05)"/>
+      <stop offset="100%" stop-color="rgba(0,0,0,0.82)"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="270" fill="url(#bg)"/>
+  <!-- Filmstrip border accents -->
+  <rect x="0" y="0" width="480" height="14" fill="rgba(0,0,0,0.45)"/>
+  <rect x="0" y="256" width="480" height="14" fill="rgba(0,0,0,0.45)"/>
+  <!-- Movie-specific thematic illustration -->
+  <g opacity="0.92"><circle cx="372" cy="110" r="54" fill="none" stroke="#fb923c" stroke-width="5"/><circle cx="372" cy="110" r="36" fill="none" stroke="#facc15" stroke-width="3" stroke-dasharray="10 5"/><polygon points="372,70 392,135 338,95 406,95 352,135" fill="#f97316" opacity="0.85"/></g>
+  <rect width="480" height="270" fill="url(#fade)"/>
+  <rect x="20" y="24" width="132" height="24" rx="12" fill="#f5c518"/>
+  <text x="86" y="40" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#111" text-anchor="middle">ASTRAVERSE VFX</text>
+  <text x="24" y="182" font-family="Georgia, serif" font-size="34" font-weight="bold" fill="#ffffff">BRAHMASTRA</text>
+  <text x="24" y="210" font-family="Arial, sans-serif" font-size="14" fill="#e5e7eb">Ranbir Kapoor • Alia Bhatt</text>
+  <text x="24" y="238" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#f5c518">Fantasy / Adventure  •  2022</text>
+</svg>

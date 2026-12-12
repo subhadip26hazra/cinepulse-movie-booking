@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CinePulse Bollywood — Movies, Trailers, Live Booking & Admin Panel</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <h1>CinePulse Bollywood</h1>
+      <span class="live-clock" id="liveClock">Loading...</span>
+    </div>
+    <nav class="nav-links">
+      <button class="nav-tab active" data-view="moviesView">Movies</button>
+      <button class="nav-tab hidden" id="userPanelNav" data-view="userPanelView">User Panel</button>
+      <button class="nav-tab hidden" id="adminPanelNav" data-view="adminPanelView">Admin Panel</button>
+    </nav>
+    <div class="nav-actions">
+      <span id="userGreeting" class="user-greeting hidden"></span>
+      <button id="authOpenBtn" class="btn btn-primary">Login / Register</button>
+      <button id="logoutBtn" class="btn btn-danger hidden">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- VIEW 1: BOLLYWOOD MOVIES -->
+    <section id="moviesView" class="view-section">
+      <div class="hero">
+        <h2>Bollywood Movies, Official YouTube Trailers &amp; Live Booking</h2>
+        <p>
+          Book <strong>multiple seats</strong> in real time. Once you book a seat, it is permanently locked so <strong>no other user can buy it</strong>. Includes simulated payment &amp; official PDF receipt.
+        </p>
+      </div>
+      <!-- MakeMyTrip / RedBus Style Floating Search & Hall Locator Bar -->
+      <div class="location-bar">
+        <div class="location-controls">
+          <div class="search-field">
+            <span class="field-caption">CITY / LOCATION</span>
+            <select id="cityFilterSelect">
+              <option value="ALL">All Cities</option>
+            </select>
+          </div>
+          <div class="search-field search-grow">
+            <span class="field-caption">SEARCH BOLLYWOOD MOVIES</span>
+            <input type="text" id="movieSearchInput" placeholder="Search by movie, actor, or genre..." />
+          </div>
+          <button id="findNearestHallBtn" class="btn btn-primary">Nearest Hall (GPS)</button>
+          <button id="toggleHallsBtn" class="btn btn-outline">Cinema Halls</button>
+        </div>
+        <div class="location-subbar">
+          <span id="nearestHallSummary" class="muted">Select a city or detect your nearest cinema hall</span>
+          <span class="bms-trust-pill">Instant Seat Lock &bull; Verified IMDb/Google Ratings &bull; PDF E-Ticket</span>
+        </div>
+      </div>
+
+      <div id="nearestHallsPanel" class="nearest-halls-panel hidden"></div>
+
+      <div id="moviesGrid" class="movies-grid"></div>
+    </section>
+
+    <!-- VIEW 2: USER PANEL -->
+    <section id="userPanelView" class="view-section hidden">
+      <div class="panel-header">
+        <h2>User Panel — My Profile &amp; Ticket Receipts</h2>
+      </div>
+      <div id="userProfileCard" class="stats-grid"></div>
+      <h3 class="section-subtitle">My Booked Tickets &amp; PDF Receipts</h3>
+      <div id="userBookingsList" class="tickets-list"></div>
+    </section>
+
+    <!-- VIEW 3: ADMIN PANEL -->
+    <section id="adminPanelView" class="view-section hidden">
+      <div class="panel-header">
+        <h2>Admin Panel — System Status &amp; Full CRUD</h2>
+      </div>
+      <div id="adminStatsGrid" class="stats-grid"></div>
+
+      <div class="tab-bar">
+        <button class="tab-btn active" data-admin-tab="users">Users Status &amp; CRUD</button>
+        <button class="tab-btn" data-admin-tab="movies">Movies CRUD</button>
+        <button class="tab-btn" data-admin-tab="bookings">All Bookings Status</button>
+      </div>
+
+      <!-- Admin Users Tab -->
+      <div id="adminUsersTab" class="admin-tab-panel">
+        <div class="admin-toolbar">
+          <h3>Registered Users</h3>
+          <button id="adminAddUserBtn" class="btn btn-primary btn-sm">+ Create User</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Bookings</th><th>Reviews</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminUsersBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Admin Movies Tab -->
+      <div id="adminMoviesTab" class="admin-tab-panel hidden">
+        <div class="admin-toolbar">
+          <h3>Bollywood Movies Catalog</h3>
+          <button id="adminAddMovieBtn" class="btn btn-primary btn-sm">+ Add Bollywood Movie</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID</th><th>Thumbnail</th><th>Title</th><th>Genre</th><th>Year</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminMoviesBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Admin Bookings Tab -->
+      <div id="adminBookingsTab" class="admin-tab-panel hidden">
+        <div class="admin-toolbar">
+          <h3>All User Bookings &amp; Payment Status</h3>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Code</th><th>User</th><th>Movie</th><th>Seat</th><th>Payment</th><th>Status</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminBookingsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal hidden">
+    <div class="modal-content modal-sm">
+      <button class="modal-close" data-close="authModal">&times;</button>
+      <div class="tab-bar">
+        <button class="tab-btn active" data-auth-tab="login">Login</button>
+        <button class="tab-btn" data-auth-tab="register">Register</button>
+      </div>
+
+      <form id="loginForm" class="form-stack">
+        <label>Email <input type="email" id="loginEmail" required placeholder="you@example.com" /></label>
+        <label>Password <input type="password" id="loginPassword" required placeholder="••••••" /></label>
+        <button type="submit" class="btn btn-primary full-width">Login</button>
+        <p class="demo-hint">Demo Admin: <code>admin@cinepulse.com</code> / <code>admin123</code></p>
+      </form>
+
+      <form id="registerForm" class="form-stack hidden">
+        <label>Full Name <input type="text" id="regName" required placeholder="Your name" /></label>
+        <label>Email <input type="email" id="regEmail" required placeholder="you@example.com" /></label>
+        <label>Phone (Optional) <input type="tel" id="regPhone" placeholder="+91 9876543210" /></label>
+        <label>Password <input type="password" id="regPassword" required minlength="6" placeholder="Min 6 characters" /></label>
+        <div class="otp-row">
+          <input type="text" id="regOtp" maxlength="6" required placeholder="Enter 6-digit OTP" />
+          <button type="button" id="sendRegOtpBtn" class="btn btn-outline btn-sm">Send OTP</button>
+        </div>
+        <div id="demoOtpBanner" class="demo-badge hidden"></div>
+        <button type="submit" class="btn btn-primary full-width">Verify OTP &amp; Create Account</button>
+      </form>
+      <p id="authFeedback" class="feedback"></p>
+    </div>
+  </div>
+
+  <!-- Reviews Modal -->
+  <div id="reviewModal" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close" data-close="reviewModal">&times;</button>
+      <h3 id="reviewModalTitle">Reviews</h3>
+      <div class="review-header-actions">
+        <a id="reviewYoutubeBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-youtube">
+          Watch Trailer on YouTube &#8599;
+        </a>
+      </div>
+
+      <div class="tab-bar">
+        <button class="tab-btn active" data-review-tab="movie">Movie Reviews</button>
+        <button class="tab-btn" data-review-tab="trailer">Trailer Reviews</button>
+      </div>
+
+      <form id="reviewForm" class="review-form">
+        <label>Rating
+          <select id="reviewRating" required>
+            <option value="5">5 &#9733; — Blockbuster</option>
+            <option value="4">4 &#9733; — Great</option>
+            <option value="3">3 &#9733; — Good</option>
+            <option value="2">2 &#9733; — Fair</option>
+            <option value="1">1 &#9733; — Poor</option>
+          </select>
+        </label>
+        <label>Your Review
+          <textarea id="reviewComment" rows="3" required placeholder="Share your thoughts..."></textarea>
+        </label>
+        <button type="submit" class="btn btn-primary">Submit Review</button>
+        <p id="reviewFeedback" class="feedback"></p>
+      </form>
+
+      <div id="reviewsList" class="reviews-list"></div>
+    </div>
+  </div>
+
+  <!-- Live Seat Booking Modal -->
+  <div id="bookingModal" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close" data-close="bookingModal">&times;</button>
+      <h3 id="bookingMovieTitle">Live Ticket Booking</h3>
+      <p id="bookingShowtimeMeta" class="muted"></p>
+
+      <div class="live-status-bar">
+        <span class="pulse-dot"></span>
+        <span>Live Seat Sync Active — Available: <strong id="liveAvailableCount">0</strong></span>
+      </div>
+
+      <div class="screen-banner">SCREEN THIS WAY</div>
+      <div id="seatGrid" class="seat-grid"></div>
+
+      <div class="seat-legend">
+        <span><i class="legend-box available"></i> Available</span>
+        <span><i class="legend-box selected"></i> Selected (Multi-Seat OK)</span>
+        <span><i class="legend-box booked"></i> Booked</span>
+      </div>
+
+      <div class="booking-footer">
+        <div>Selected Seats: <strong id="selectedSeatLabel">None</strong> &bull; Total: <strong id="selectedTotalLabel">₹0</strong></div>
+        <button id="proceedPaymentBtn" class="btn btn-primary" disabled>Proceed to Payment</button>
+      </div>
+      <p id="bookingFeedback" class="feedback"></p>
+    </div>
+  </div>
+
+  <!-- Simulated Payment Modal (Not Real) -->
+  <div id="paymentModal" class="modal hidden">
+    <div class="modal-content modal-sm">
+      <button class="modal-close" data-close="paymentModal">&times;</button>
+      <h3>Simulated Payment Gateway</h3>
+      <p class="demo-badge">DEMO MODE — No real money is charged</p>
+      <div id="paymentSummary" class="payment-summary"></div>
+
+      <form id="paymentForm" class="form-stack">
+        <label>Payment Method
+          <select id="paymentMethod">
+            <option value="UPI">UPI (GPay / PhonePe / Paytm)</option>
+            <option value="CARD">Debit / Credit Card</option>
+            <option value="NETBANKING">NetBanking</option>
+          </select>
+        </label>
+        <label id="paymentInputLabel">Enter Demo UPI ID / Card Last 4
+          <input type="text" id="paymentInput" required value="demo@upi" />
+        </label>
+        <button type="submit" id="payNowBtn" class="btn btn-primary full-width">Pay &amp; Confirm Ticket</button>
+      </form>
+      <p id="paymentFeedback" class="feedback"></p>
+    </div>
+  </div>
+
+  <!-- Ticket Receipt Modal + PDF Download -->
+  <div id="receiptModal" class="modal hidden">
+    <div class="modal-content modal-sm">
+      <button class="modal-close" data-close="receiptModal">&times;</button>
+      <h3>Booking Receipt Confirmed</h3>
+      <div id="receiptDetails" class="receipt-box"></div>
+      <button id="downloadReceiptPdfBtn" class="btn btn-primary full-width">Download Official PDF Receipt</button>
+    </div>
+  </div>
+
+  <!-- Admin User CRUD Modal -->
+  <div id="adminUserModal" class="modal hidden">
+    <div class="modal-content modal-sm">
+      <button class="modal-close" data-close="adminUserModal">&times;</button>
+      <h3 id="adminUserModalTitle">Create User</h3>
+      <form id="adminUserForm" class="form-stack">
+        <input type="hidden" id="adminEditUserId" />
+        <label>Name <input type="text" id="adminUserName" required /></label>
+        <label id="adminUserEmailWrap">Email <input type="email" id="adminUserEmail" required /></label>
+        <label id="adminUserPassWrap">Password <input type="password" id="adminUserPass" minlength="6" /></label>
+        <label>Role
+          <select id="adminUserRole">
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+          </select>
+        </label>
+        <label>Status
+          <select id="adminUserStatus">
+            <option value="ACTIVE">ACTIVE</option>
+            <option value="BLOCKED">BLOCKED</option>
+          </select>
+        </label>
+        <button type="submit" class="btn btn-primary full-width">Save User</button>
+      </form>
+      <p id="adminUserFeedback" class="feedback"></p>
+    </div>
+  </div>
+
+  <!-- Admin Movie CRUD Modal -->
+  <div id="adminMovieModal" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close" data-close="adminMovieModal">&times;</button>
+      <h3 id="adminMovieModalTitle">Add Bollywood Movie</h3>
+      <form id="adminMovieForm" class="form-stack">
+        <input type="hidden" id="adminEditMovieId" />
+        <label>Title <input type="text" id="adminMovieTitle" required placeholder="e.g. Fighter" /></label>
+        <label>Cast <input type="text" id="adminMovieCast" placeholder="Hrithik Roshan, Deepika Padukone" /></label>
+        <label>Genre <input type="text" id="adminMovieGenre" required placeholder="Action / Drama" /></label>
+        <label>Duration (mins) <input type="number" id="adminMovieDuration" required value="150" /></label>
+        <label>Release Year <input type="number" id="adminMovieYear" required value="2024" /></label>
+        <label>Thumbnail Path / URL <input type="text" id="adminMovieThumb" required value="/images/jawan.svg" /></label>
+        <label>YouTube Trailer URL <input type="url" id="adminMovieYoutube" required placeholder="https://www.youtube.com/watch?v=..." /></label>
+        <label>Synopsis <textarea id="adminMovieSynopsis" rows="2" required></textarea></label>
+        <label>Full Storyline <textarea id="adminMovieStoryline" rows="3"></textarea></label>
+        <label>Movie Script Excerpt <textarea id="adminMovieScript" rows="3"></textarea></label>
+        <button type="submit" class="btn btn-primary full-width">Save Movie</button>
+      </form>
+      <p id="adminMovieFeedback" class="feedback"></p>
+    </div>
+  </div>
+
+
+  <!-- Storyline, Script & Google Real-Time Data Modal -->
+  <div id="storyModal" class="modal hidden">
+    <div class="modal-content">
+      <button class="modal-close" data-close="storyModal">&times;</button>
+      <h3 id="storyModalTitle">Movie Details</h3>
+      <p id="storyModalMeta" class="muted"></p>
+
+      <div class="tab-bar">
+        <button class="tab-btn active" data-story-tab="storyline">Storyline</button>
+        <button class="tab-btn" data-story-tab="script">Movie Script</button>
+        <button class="tab-btn" data-story-tab="google">Google Real-Time Data</button>
+      </div>
+
+      <div id="storylineTab" class="story-tab-panel">
+        <p id="storylineContent" class="story-text"></p>
+      </div>
+
+      <div id="scriptTab" class="story-tab-panel hidden">
+        <pre id="scriptContent" class="script-box"></pre>
+      </div>
+
+      <div id="googleLiveTab" class="story-tab-panel hidden">
+        <div class="admin-toolbar" style="margin-top:0">
+          <span id="googleLiveMeta" class="muted">Fetching live data...</span>
+          <button id="refreshGoogleLiveBtn" class="btn btn-outline btn-sm">Refresh Live</button>
+        </div>
+        <div id="googleLiveContent" class="google-live-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
